@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Manager {% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center">Add new manager</h3>
+                    </div>
+                    <form method="POST">
+                        <div class="card-body">
+                            {% csrf_token %}
+                            {{ form }}
+                        </div>
+                        <div class="card-footer text-center d-grid gap-2 col-6 mx-auto">
+                            <button type="submit" class="btn btn-outline-success">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

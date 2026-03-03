@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %} Add new employee {% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-center">Add new employee</h3>
+                    </div>
+                    <form method="POST">
+                        <div class="card-body">
+                           {% csrf_token %}
+                            {{ form }}
+                        </div>
+                        <div class="card-footer text-center d-grid gap-2 col-6 mx-auto">
+                           <button class="btn btn-outline-success" type="submit">Save</button>
+                        </div>
+                    </form>
+                </div>
+
+                <p>Current date: {{ current_time }}</p>
+
+                <h3>List of Employess</h3>
+                <table class="table table-primary">
+                    <thead>
+                        <tr>
+                            <th>First name</th>
+                            <th>Last name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                            <tr>
+                                <td>{{ employee.first_name }}</td>
+                                <td>{{ employee.last_name }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

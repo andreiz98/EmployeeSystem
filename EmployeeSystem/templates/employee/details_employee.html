@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %} Details {{ employee }}  {% endblock %}
+
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <br><br>
+                <div class="card text-center">
+                    <div class="card-header">
+                       View details
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">{{ employee.first_name|upper }} {{ employee.last_name|upper }}</h3>
+                        <p class="card-text"><strong>Email:</strong> {{ employee.email }}</p>
+                        <p class="card-text"><strong>Hire date:</strong> {{ employee.hire_date|date:"d-m-Y" }}</p>
+                        <p class="card-text"><strong>Manager:</strong> {{ employee.manager }}</p>
+                        <a href="{% url 'list-employees' %}" class="btn btn-primary">Cancel</a>
+                    </div>
+                    <div class="card-footer text-body-secondary">
+                        Created at: {{ employee.created_at|date:"d-m-Y H:i:s" }} / Updated at: {{ employee.updated_at|date:"d-m-Y H:i:s" }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

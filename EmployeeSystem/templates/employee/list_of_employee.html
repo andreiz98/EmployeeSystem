@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %} List of employee {% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <table class="table table-secondary">
+            <thead>
+                <th>No.</th>
+                <th>First name</th>
+                <th>Last name</th>
+                <th>Hire date</th>
+                <th>Gender</th>
+                <th>Active</th>
+                <th>Update at</th>
+                <th>Manager</th>
+                <th>Departament</th>
+                <th style="text-align: right">Action</th>
+            </thead>
+            <tbody>
+                {% for emp in all_employee %}
+                	<tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ emp.first_name }}</td>
+                        <td>{{ emp.last_name }}</td>
+                        <td>{{ emp.hire_date}}</td>
+                        <td>{{ emp.gender|title}}</td>
+                        <td>
+                            {% if emp.active %}
+                                Yes
+                            {% else %}
+                                No
+                            {% endif %}
+                        </td>
+                        <td>{{ emp.updated_at }}</td>
+                        <td>
+                            {% if emp.manager %}
+                                {{ emp.manager }}
+                            {% else %}
+                                No manager
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if emp.manager.department %}
+                                {{ emp.manager.department }}
+                            {% else %}
+                                No department
+                            {% endif %}
+                        </td>
+                        <td style="text-align: right">
+                            <div class="dropdown">
+                              <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                More Action
+                              </button>
+                              <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'update-employee' emp.id %}">Update</a></li>
+                                <li><a class="dropdown-item" href="{% url 'delete-employee' emp.id %}">Delete</a></li>
+                                <li><a class="dropdown-item" href="{% url 'detail-employee' emp.id %}">View details</a></li>
+                              </ul>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
